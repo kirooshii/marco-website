@@ -56,7 +56,7 @@ resize();
 
 const { scene: model } = await new GLTFLoader()
   .setMeshoptDecoder(MeshoptDecoder)
-  .loadAsync('/robot.glb');
+  .loadAsync(import.meta.env.BASE_URL + 'robot.glb');
 const sphere = new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere());
 model.position.sub(sphere.center);
 model.traverse(({ material }) => {
@@ -103,7 +103,7 @@ canvas.addEventListener('lostpointercapture', (event) => {
 });
 
 const timer = new THREE.Timer();
-renderer.setAnimationLoop((now) => {
+function frame(now) {
   const seconds = timer.update(now).getDelta();
   rotate(drag.x, drag.y);
   if (pointer && seconds) {
@@ -116,4 +116,10 @@ renderer.setAnimationLoop((now) => {
   }
   drag.set(0, 0);
   renderer.render(scene, camera);
-});
+}
+
+// Stop drawing while the robot is scrolled out of view.
+new IntersectionObserver(([entry]) => {
+  timer.reset();
+  renderer.setAnimationLoop(entry.isIntersecting ? frame : null);
+}).observe(canvas);
