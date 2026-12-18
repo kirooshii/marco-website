@@ -3,28 +3,128 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>MARCO</title>
-    <style>
-      body {
-        margin: 0;
-        height: 100dvh;
-        overflow: hidden;
-        background: radial-gradient(circle at 50% 55%, #3b3e43 0%, #17181b 45%, #060607 100%);
-      }
-      canvas {
-        display: block;
-        width: 100%;
-        height: 100%;
-        cursor: grab;
-        touch-action: none;
-      }
-      canvas:active {
-        cursor: grabbing;
-      }
-    </style>
+    <title>Marco, a radar concept for finding trapped people</title>
+    <meta
+      name="description"
+      content="Marco is a concept-stage radar and AI system to help local rescue teams find people trapped after building collapses by their breathing."
+    />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
-    <canvas aria-label="3D model of the MARCO robot. Drag to rotate."></canvas>
+    <header>
+      <div class="stage">
+        <h1>MARCO</h1>
+        <canvas role="img" aria-label="3D render of the Marco crawler robot. Drag to rotate."></canvas>
+      </div>
+      <div class="intro">
+        <p>
+          Marco is a radar system we are designing to help local rescue teams find people trapped in
+          collapsed buildings by detecting their breathing.
+        </p>
+        <small>
+          Concept render of the crawler, a later step in the project. There is no working prototype yet.
+        </small>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>The problem</h2>
+        <div>
+          <p>
+            After the 1980 earthquake in southern Italy, researchers surveyed villages near the epicentre.
+            Of the people who were pulled out alive,
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7745699/">93.6% had been rescued within 24 hours</a>.
+            The hardest people to find in that time are the ones who are unconscious or too weak to call out.
+          </p>
+          <p>
+            Radar can help. After the 2015 earthquake in Nepal, a
+            <a href="https://www.jpl.nasa.gov/news/dhs-and-nasa-technology-helps-save-four-in-nepal-earthquake-disaster/">radar developed by NASA</a>
+            helped rescuers find four men under the debris by picking up their heartbeats. There are also
+            <a href="https://tempest.us.com/products/scan-radar-sensor-and-accessories-in-hardcase">radars on the market that detect breathing</a>,
+            but the ones we have found cost tens of thousands of dollars. We think that puts them out of reach
+            for most local rescue teams.
+          </p>
+          <p>
+            We are based in Tbilisi. Earthquakes are a real risk in Georgia, in Türkiye and across the region.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>How Marco would work</h2>
+        <div>
+          <p>
+            Breathing moves the chest by a few millimetres, and radar can pick that up in darkness, dust and
+            smoke. A rescuer would hold Marco against a wall or a gap in the debris for about 30 seconds. It
+            would then give one of three answers: person detected, no person detected, or unsure. It would also
+            show the distance, the breathing rate and how confident it is. The 30 seconds is our target, not
+            something we have measured.
+          </p>
+          <p>
+            We are starting with a 60 GHz radar, which is meant for light walls, doors and gaps in debris. It
+            will not see through concrete or deep rubble. That takes a lower frequency, which we have planned
+            but not built. To keep the price low enough for a local team, we want to use off-the-shelf radar
+            modules.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>What comes next</h2>
+        <div>
+          <p>
+            First we are building a bench prototype. It should detect breathing behind plasterboard and wood,
+            and we will record how accurate it is for each material and distance.
+          </p>
+          <p>
+            After that we plan to add a second radar at a lower frequency for thicker walls and debris. Then we
+            want to put the sensor on a pole and test it with rescuers on a pile of debris, and later build a
+            panel that can locate and count people.
+          </p>
+          <p>
+            The crawler at the top of this page is a long-term idea: a remote-controlled robot that could take
+            the radar into spaces under the rubble. Pilots with rescue services and certification are also a
+            long way off.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Who we are</h2>
+        <div>
+          <p>
+            We are Makar Lavrov, Tobías Fleitas and Ilia Kurnosov. Makar works on software and AI, and Tobías
+            and Ilia work on hardware.
+          </p>
+          <p>
+            In November 2026 we won the ELICIA Ideathon at Ilia State University with the concept and pitch for
+            Marco, and joined the Zoomout ELICIA Pre-Acceleration Programme.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>How you can help</h2>
+        <div>
+          <p>
+            If you work in search and rescue, we would like fifteen minutes of your time. We want to hear how
+            you search today and which of our assumptions are wrong. We speak English, Russian and Spanish, and
+            can bring someone who speaks Georgian.
+          </p>
+          <p>
+            We are also looking for radar development kits, walls we can test behind, mentors in radar signal
+            processing and radio regulation, and partners for pilots and grants.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Marco, Tbilisi, Georgia</p>
+      <p>Marco is a concept under development and is not a certified rescue device.</p>
+    </footer>
+
     <script type="module" src="/main.js"></script>
   </body>
 </html>
