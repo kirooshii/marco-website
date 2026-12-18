@@ -37,8 +37,12 @@ h1 {
   left: 50%;
   margin: 0;
   translate: -50% -50%;
-  font: 900 18cqw / 1 Archivo, sans-serif;
+  /* Kept as separate properties: the build merges font-stretch into a `font`
+     shorthand, which browsers then reject. */
+  font-size: 18cqw;
+  font-weight: 900;
   font-stretch: 125%;
+  line-height: 1;
 }
 canvas {
   position: absolute;

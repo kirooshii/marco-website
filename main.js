@@ -56,7 +56,7 @@ resize();
 
 const { scene: model } = await new GLTFLoader()
   .setMeshoptDecoder(MeshoptDecoder)
-  .loadAsync('/robot.glb');
+  .loadAsync(import.meta.env.BASE_URL + 'robot.glb');
 const sphere = new THREE.Box3().setFromObject(model).getBoundingSphere(new THREE.Sphere());
 model.position.sub(sphere.center);
 model.traverse(({ material }) => {
