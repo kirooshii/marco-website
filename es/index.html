@@ -9,12 +9,18 @@
       content="Marco es un sistema de radar y robot oruga en fase inicial, desarrollado en Tiflis para ayudar a los equipos de rescate locales a encontrar por su respiración a personas atrapadas tras un derrumbe."
     />
     <link rel="stylesheet" href="/style.css" />
+    <!-- Start these downloads right away instead of after the script has loaded. -->
+    <link rel="preload" href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/robot.glb" as="fetch" crossorigin />
+    <link rel="preload" href="/studio.bin" as="fetch" crossorigin />
+    <link rel="preload" href="/robot-ao.bin" as="fetch" crossorigin />
   </head>
   <body>
     <header>
       <nav><a href="../" hreflang="en" lang="en">English</a></nav>
       <div class="stage">
         <h1>MARCO</h1>
+        <img class="poster" src="/robot.webp" alt="" />
         <canvas role="img" aria-label="Imagen 3D del robot oruga Marco. Arrastra para girarlo."></canvas>
       </div>
       <div class="intro">

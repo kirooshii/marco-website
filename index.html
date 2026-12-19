@@ -9,12 +9,18 @@
       content="Marco is an early-stage radar and crawler system being developed in Tbilisi to help local rescue teams find people trapped after building collapses by their breathing."
     />
     <link rel="stylesheet" href="/style.css" />
+    <!-- Start these downloads right away instead of after the script has loaded. -->
+    <link rel="preload" href="/node_modules/@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/robot.glb" as="fetch" crossorigin />
+    <link rel="preload" href="/studio.bin" as="fetch" crossorigin />
+    <link rel="preload" href="/robot-ao.bin" as="fetch" crossorigin />
   </head>
   <body>
     <header>
       <nav><a href="es/" hreflang="es" lang="es">Español</a></nav>
       <div class="stage">
         <h1>MARCO</h1>
+        <img class="poster" src="/robot.webp" alt="" />
         <canvas role="img" aria-label="3D render of the Marco crawler robot. Drag to rotate."></canvas>
       </div>
       <div class="intro">
