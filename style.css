@@ -51,6 +51,15 @@ h1 {
   font-stretch: 125%;
   line-height: 1;
 }
+/* Still image of the robot, shown until the 3D one is ready to replace it. */
+.poster {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100cqmin;
+  height: 100cqmin;
+  translate: -50% -50%;
+}
 canvas {
   position: absolute;
   inset: 0;

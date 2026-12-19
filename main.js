@@ -1,10 +1,9 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 // Imported as URLs so they load from any page, including /es/.
 import robotUrl from '/robot.glb?url';
-import studioUrl from '/studio.hdr?url';
+import studioUrl from '/studio.bin?url';
 import aoUrl from '/robot-ao.bin?url';
 
 const canvas = document.querySelector('canvas');
@@ -47,10 +46,14 @@ function resize() {
   const { clientWidth: width, clientHeight: height } = canvas;
   renderer.setSize(width, height, false);
   camera.aspect = width / height;
-  // Fit the bounding sphere so the robot is never cropped at any angle.
-  const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
-  const narrowest = Math.min(halfFov, Math.atan(Math.tan(halfFov) * camera.aspect));
-  camera.position.z = radius / Math.sin(narrowest);
+  // Fit the bounding sphere into the shorter side so the robot is never cropped at
+  // any angle. The camera distance stays the same at every window size, so the robot
+  // always lines up with the still image (robot.webp) it replaces.
+  const halfView = THREE.MathUtils.degToRad(15);
+  camera.fov = THREE.MathUtils.radToDeg(
+    2 * Math.atan(Math.tan(halfView) / Math.min(camera.aspect, 1)),
+  );
+  camera.position.z = radius / Math.sin(halfView);
   camera.near = Math.max(0.1, camera.position.z - radius * 2.5);
   camera.far = camera.position.z + radius * 2.5;
   camera.updateProjectionMatrix();
@@ -308,6 +311,26 @@ async function loadBakedAO(url) {
   }
 }
 
+// Studio lighting made ahead of time from studio.hdr: a cube map with one blurrier
+// level per roughness step. three.js can build this itself, but then the phone has to
+// draw into half-float textures, which some Android phones can't do. The lighting
+// comes out black and the robot looks dark. Reading such textures works everywhere.
+function studioLighting(buffer) {
+  const faces = Array.from({ length: 6 }, () => ({ width: 128, height: 128, mipmaps: [] }));
+  let offset = 0;
+  for (let size = 128; size >= 8; size /= 2) {
+    for (const face of faces) {
+      const data = new Uint16Array(buffer, offset, size * size * 4);
+      face.mipmaps.push({ width: size, height: size, data });
+      offset += data.byteLength;
+    }
+  }
+  const texture = new THREE.CompressedCubeTexture(faces, THREE.RGBAFormat, THREE.HalfFloatType);
+  texture.isPMREMTexture = true;
+  texture.needsUpdate = true;
+  return texture;
+}
+
 function makeContactShadowTexture() {
   const shadowCanvas = document.createElement('canvas');
   shadowCanvas.width = 256;
@@ -323,17 +346,13 @@ function makeContactShadowTexture() {
   return new THREE.CanvasTexture(shadowCanvas);
 }
 
-const [{ scene: model }, hdrTexture, aoByMaterial] = await Promise.all([
+const [{ scene: model }, studio, aoByMaterial] = await Promise.all([
   new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(robotUrl),
-  new HDRLoader().loadAsync(studioUrl),
+  fetch(studioUrl).then((response) => response.arrayBuffer()),
   loadBakedAO(aoUrl),
 ]);
 
-const pmrem = new THREE.PMREMGenerator(renderer);
-pmrem.compileEquirectangularShader();
-scene.environment = pmrem.fromEquirectangular(hdrTexture).texture;
-hdrTexture.dispose();
-pmrem.dispose();
+scene.environment = studioLighting(studio);
 
 const box = new THREE.Box3().setFromObject(model);
 const sphere = box.getBoundingSphere(new THREE.Sphere());
@@ -378,7 +397,9 @@ model.traverse((node) => {
   const aoSlice = aoByMaterial?.get(matName);
   const hasAo = Boolean(aoSlice && aoSlice.length === geometry.attributes.position.count);
   if (hasAo) {
-    geometry.setAttribute('aAo', new THREE.BufferAttribute(aoSlice, 1, true));
+    // As floats: single-byte vertex data is not reliable on every phone.
+    const ao = Float32Array.from(aoSlice, (value) => value / 255);
+    geometry.setAttribute('aAo', new THREE.BufferAttribute(ao, 1));
   }
 
   if (matName === '10 | Clear polycarbonate shield') {
@@ -541,6 +562,10 @@ function frame(now) {
   contactShadowMat.opacity = 0.58 * THREE.MathUtils.smoothstep(robot.rotation.x, minTilt * 0.85, 0.04);
   renderer.render(scene, camera);
 }
+
+// The 3D robot is ready: draw it and take the still image away in the same step.
+renderer.render(scene, camera);
+document.querySelector('.poster').remove();
 
 // Stop drawing while the robot is scrolled out of view.
 new IntersectionObserver(([entry]) => {
