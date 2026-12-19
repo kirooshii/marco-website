@@ -6,7 +6,7 @@
     <title>Marco, a radar concept for finding trapped people</title>
     <meta
       name="description"
-      content="Marco is a concept-stage radar and AI system to help local rescue teams find people trapped after building collapses by their breathing."
+      content="Marco is an early-stage radar and crawler system being developed in Tbilisi to help local rescue teams find people trapped after building collapses by their breathing."
     />
     <link rel="stylesheet" href="/style.css" />
   </head>
@@ -18,11 +18,12 @@
       </div>
       <div class="intro">
         <p>
-          Marco is a radar system we are designing to help local rescue teams find people trapped in
-          collapsed buildings by detecting their breathing.
+          Marco is a low-cost radar system mounted on a compact crawler that we are designing to help local
+          rescue teams find people trapped in collapsed buildings by detecting their breathing.
         </p>
         <small>
-          Concept render of the crawler, a later step in the project. There is no working prototype yet.
+          Concept render of the Marco crawler. We are still at an early bench-testing stage—there is no
+          integrated prototype yet.
         </small>
       </div>
     </header>
@@ -42,8 +43,8 @@
             <a href="https://www.jpl.nasa.gov/news/dhs-and-nasa-technology-helps-save-four-in-nepal-earthquake-disaster/">radar developed by NASA</a>
             helped rescuers find four men under the debris by picking up their heartbeats. There are also
             <a href="https://tempest.us.com/products/scan-radar-sensor-and-accessories-in-hardcase">radars on the market that detect breathing</a>,
-            but the ones we have found cost tens of thousands of dollars. We think that puts them out of reach
-            for most local rescue teams.
+            but the ones we have found cost tens of thousands of dollars—out of reach for most local rescue
+            teams, and too expensive to risk inside unstable rubble.
           </p>
           <p>
             We are based in Tbilisi. Earthquakes are a real risk in Georgia, in Türkiye and across the region.
@@ -55,17 +56,19 @@
         <h2>How Marco would work</h2>
         <div>
           <p>
-            Breathing moves the chest by a few millimetres, and radar can pick that up in darkness, dust and
-            smoke. A rescuer would hold Marco against a wall or a gap in the debris for about 30 seconds. It
-            would then give one of three answers: person detected, no person detected, or unsure. It would also
-            show the distance, the breathing rate and how confident it is. The 30 seconds is our target, not
+            Breathing moves the chest by a few millimetres, and low-frequency radar can pick that up through
+            darkness, dust, smoke and common building debris. Our design aims to pair a remote-controlled
+            crawler with a 1–3 GHz radar, custom antennas made in our university lab and AI-assisted signal
+            processing. The crawler would move into gaps and unstable spaces under rubble to get close to a
+            wall or void, stop completely to stay still, and scan for about 30 seconds. It would then give
+            the operator one of three answers: person detected, no person detected, or unsure—along with
+            estimated distance, breathing rate and a confidence score. The 30 seconds is our target, not
             something we have measured.
           </p>
           <p>
-            We are starting with a 60 GHz radar, which is meant for light walls, doors and gaps in debris. It
-            will not see through concrete or deep rubble. That takes a lower frequency, which we have planned
-            but not built. To keep the price low enough for a local team, we want to use off-the-shelf radar
-            modules.
+            Keeping the system compact, modular and built around accessible hardware is central to the
+            project: local rescue teams should be able to afford it and safely send it into places rescuers
+            cannot reach.
           </p>
         </div>
       </section>
@@ -74,18 +77,19 @@
         <h2>What comes next</h2>
         <div>
           <p>
-            First we are building a bench prototype. It should detect breathing behind plasterboard and wood,
-            and we will record how accurate it is for each material and distance.
+            Right now we are doing early-stage bench testing with basic, low-cost hardware to see how
+            breathing signals behave and start building our processing pipeline.
           </p>
           <p>
-            After that we plan to add a second radar at a lower frequency for thicker walls and debris. Then we
-            want to put the sensor on a pole and test it with rescuers on a pile of debris, and later build a
-            panel that can locate and count people.
+            Next, we plan to acquire proper radar hardware and fabricate custom antennas so we can run
+            structured short-range tests behind materials such as wood, plasterboard and brick. From there,
+            we want to integrate the radar onto a crawler chassis to present a working short-range prototype
+            at the ELICIA Demo Day in Türkiye.
           </p>
           <p>
-            The crawler at the top of this page is a long-term idea: a remote-controlled robot that could take
-            the radar into spaces under the rubble. Pilots with rescue services and certification are also a
-            long way off.
+            Further down the road, we aim to improve penetration through thicker concrete, work toward
+            detecting more than one person, and move toward field trials with rescue services and
+            certification.
           </p>
         </div>
       </section>
@@ -94,12 +98,14 @@
         <h2>Who we are</h2>
         <div>
           <p>
-            We are Makar Lavrov, Tobías Fleitas and Ilia Kurnosov. Makar works on software and AI, and Tobías
-            and Ilia work on hardware.
+            We are Makar Lavrov, Tobías Fleitas and Ilia Kurnosov, students at Ilia State University's
+            School of Technology in Tbilisi. Makar works on software and AI, and Tobías and Ilia work on
+            hardware and RF. We are building Marco out of the university FabLab.
           </p>
           <p>
-            In November 2026 we won the ELICIA Ideathon at Ilia State University with the concept and pitch for
-            Marco, and joined the Zoomout ELICIA Pre-Acceleration Programme.
+            In November 2026 we won the ELICIA Ideathon at Ilia State University with the concept and pitch
+            for Marco, and joined the Zoomout ELICIA Pre-Acceleration Programme. Our team has been selected
+            to present Marco at the ELICIA Demo Day in Türkiye.
           </p>
         </div>
       </section>
@@ -109,12 +115,16 @@
         <div>
           <p>
             If you work in search and rescue, we would like fifteen minutes of your time. We want to hear how
-            you search today and which of our assumptions are wrong. We speak English, Russian and Spanish, and
-            can bring someone who speaks Georgian.
+            you search today and which of our assumptions are wrong. We speak English, Russian and Spanish,
+            and can bring someone who speaks Georgian.
           </p>
           <p>
-            We are also looking for radar development kits, walls we can test behind, mentors in radar signal
-            processing and radio regulation, and partners for pilots and grants.
+            We are also glad to hear from anyone with walls or rubble we can test behind, experience in radar
+            signal processing, robotics or radio regulation, or an interest in collaborating on future
+            testing and pilots.
+          </p>
+          <p>
+            Contact: <a href="mailto:tobias.montiel.1@iliauni.edu.ge">tobias.montiel.1@iliauni.edu.ge</a>
           </p>
         </div>
       </section>
