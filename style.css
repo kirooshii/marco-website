@@ -22,7 +22,14 @@ body {
 header {
   display: flex;
   flex-direction: column;
-  height: 100svh;
+  /* The minimum keeps the robot a usable size on phones held sideways. It has
+     to be a height, not min-height: the title position is measured from it. */
+  height: max(100svh, 30rem);
+}
+nav {
+  padding: 1.25rem 6vw 0;
+  text-align: right;
+  font-size: 0.9375rem;
 }
 .stage {
   position: relative;

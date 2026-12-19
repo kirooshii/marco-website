@@ -2,6 +2,10 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+// Imported as URLs so they load from any page, including /es/.
+import robotUrl from '/robot.glb?url';
+import studioUrl from '/studio.hdr?url';
+import aoUrl from '/robot-ao.bin?url';
 
 const canvas = document.querySelector('canvas');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
@@ -319,11 +323,10 @@ function makeContactShadowTexture() {
   return new THREE.CanvasTexture(shadowCanvas);
 }
 
-const baseUrl = import.meta.env.BASE_URL;
 const [{ scene: model }, hdrTexture, aoByMaterial] = await Promise.all([
-  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(baseUrl + 'robot.glb'),
-  new HDRLoader().loadAsync(baseUrl + 'studio.hdr'),
-  loadBakedAO(baseUrl + 'robot-ao.bin'),
+  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(robotUrl),
+  new HDRLoader().loadAsync(studioUrl),
+  loadBakedAO(aoUrl),
 ]);
 
 const pmrem = new THREE.PMREMGenerator(renderer);

@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Marco, un concepto de radar para encontrar a personas atrapadas</title>
+    <meta
+      name="description"
+      content="Marco es un sistema de radar y robot oruga en fase inicial, desarrollado en Tiflis para ayudar a los equipos de rescate locales a encontrar por su respiración a personas atrapadas tras un derrumbe."
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <nav><a href="../" hreflang="en" lang="en">English</a></nav>
+      <div class="stage">
+        <h1>MARCO</h1>
+        <canvas role="img" aria-label="Imagen 3D del robot oruga Marco. Arrastra para girarlo."></canvas>
+      </div>
+      <div class="intro">
+        <p>
+          Marco es un sistema de radar económico montado en un robot oruga compacto. Lo estamos diseñando para
+          ayudar a los equipos de rescate locales a encontrar a personas atrapadas en edificios derrumbados
+          detectando su respiración.
+        </p>
+        <small>
+          Imagen conceptual del robot Marco.
+        </small>
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <h2>El problema</h2>
+        <div>
+          <p>
+            Después del terremoto de 1980 en el sur de Italia, un grupo de investigadores estudió varios pueblos
+            cercanos al epicentro. De las personas que fueron sacadas con vida, el
+            <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7745699/">93,6&nbsp;% fue rescatado en las primeras 24 horas</a>.
+            En ese tiempo, las más difíciles de encontrar son las que están inconscientes o demasiado débiles
+            para pedir ayuda.
+          </p>
+          <p>
+            El radar puede ayudar. Después del terremoto de 2015 en Nepal, un
+            <a href="https://www.jpl.nasa.gov/news/dhs-and-nasa-technology-helps-save-four-in-nepal-earthquake-disaster/">radar desarrollado por la NASA</a>
+            ayudó a los rescatistas a encontrar a cuatro hombres bajo los escombros al captar los latidos de su
+            corazón. También hay
+            <a href="https://tempest.us.com/products/scan-radar-sensor-and-accessories-in-hardcase">radares en el mercado que detectan la respiración</a>,
+            pero los que hemos encontrado cuestan decenas de miles de dólares. Eso los deja fuera del alcance de
+            la mayoría de los equipos de rescate locales, y son demasiado caros para arriesgarlos entre escombros
+            inestables.
+          </p>
+          <p>
+            Trabajamos en Tiflis. Los terremotos son un riesgo real en Georgia, en Turquía y en toda la región.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Cómo funcionaría Marco</h2>
+        <div>
+          <p>
+            Al respirar, el pecho se mueve unos pocos milímetros, y un radar de baja frecuencia puede captar ese
+            movimiento a través de la oscuridad, el polvo, el humo y los escombros habituales de un edificio.
+            Nuestro diseño busca combinar un robot oruga controlado a distancia con un radar de 1 a 3&nbsp;GHz,
+            antenas propias fabricadas en el laboratorio de nuestra universidad y procesamiento de señales
+            asistido por IA. El robot entraría en huecos y espacios inestables bajo los escombros para acercarse
+            a una pared o a una cavidad, se detendría por completo y escanearía durante unos 30 segundos.
+            Después daría al operador una de tres respuestas: persona detectada, ninguna persona detectada o
+            resultado dudoso. También mostraría la distancia estimada, la frecuencia respiratoria y el nivel de
+            confianza. Los 30 segundos son nuestro objetivo, no algo que hayamos medido.
+          </p>
+          <p>
+            Para el proyecto es fundamental que el sistema sea compacto y modular y que use componentes
+            accesibles: los equipos de rescate locales deberían poder pagarlo y enviarlo con seguridad a lugares
+            a los que los rescatistas no pueden llegar.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Próximos pasos</h2>
+        <div>
+          <p>
+            Ahora estamos haciendo las primeras pruebas de laboratorio con componentes básicos y económicos, para
+            ver cómo se comportan las señales de la respiración y empezar a crear nuestro sistema de
+            procesamiento.
+          </p>
+          <p>
+            Después queremos conseguir un radar adecuado y fabricar antenas a medida para hacer pruebas
+            sistemáticas a corta distancia detrás de materiales como madera, placas de yeso y ladrillo. A partir
+            de ahí, queremos montar el radar en un robot oruga y presentar un prototipo funcional de corto
+            alcance en el ELICIA Demo Day, en Turquía.
+          </p>
+          <p>
+            Más adelante queremos que la señal atraviese mejor el hormigón grueso, avanzar hacia la detección de
+            más de una persona y llegar a las pruebas de campo con servicios de rescate y a la certificación.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Quiénes somos</h2>
+        <div>
+          <p>
+            Somos <a href="https://www.linkedin.com/in/makar-lavrov-62a126289/">Makar Lavrov</a>,
+            <a href="https://www.linkedin.com/in/tobias-fleitas/">Tobías Fleitas</a> e Ilia Kurnosov,
+            estudiantes de la Escuela de Tecnología de la Universidad Estatal Ilia, en Tiflis. Makar se ocupa
+            del software y la IA, y Tobías e Ilia, del hardware y la radiofrecuencia.
+          </p>
+          <p>
+            En noviembre de 2026
+            <b><a href="https://iliauni.edu.ge/en/siaxleebi-8/axali-ambebi-36/from-idea-to-innovation-elicia-pre-acceleration-programme-ideathon-ai-robotics-creative-innovation-for-real-world-challenges1.page" hreflang="en">ganamos el ELICIA Ideathon</a></b>
+            en la Universidad Estatal Ilia con el concepto y la presentación de Marco, y entramos en el programa Zoomout ELICIA Pre-Acceleration. Nuestro equipo ha
+            sido seleccionado para presentar Marco en el ELICIA Demo Day, en Turquía.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Cómo puedes ayudar</h2>
+        <div>
+          <p>
+            Si trabajas en búsqueda y rescate, nos gustaría hablar contigo quince minutos. Queremos saber cómo
+            buscas hoy y cuáles de nuestras suposiciones están equivocadas. Hablamos inglés, ruso y español, y
+            también puedes contactarnos en georgiano.
+          </p>
+          <p>
+            También nos gustaría hablar con quien tenga paredes o escombros detrás de los que podamos hacer
+            pruebas, experiencia en procesamiento de señales de radar, robótica o normativa de radio, o interés
+            en colaborar en futuras pruebas y proyectos piloto.
+          </p>
+          <p>
+            <b>Contacto:</b><br />
+            Makar Lavrov: <a href="mailto:makar.lavrov.1@iliauni.edu.ge">makar.lavrov.1@iliauni.edu.ge</a><br />
+            Tobías Fleitas: <a href="mailto:tobias.montiel.1@iliauni.edu.ge">tobias.montiel.1@iliauni.edu.ge</a>
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>© 2026 Marco, Tiflis, Georgia</p>
+      <p>Marco es un concepto en desarrollo y no es un dispositivo de rescate certificado.</p>
+    </footer>
+
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
